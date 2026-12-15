@@ -38,7 +38,7 @@ jobs:
           COMMIT_HASH: ${{ github.sha }}
         run: |
           cd backend/lambdas/tracker
-          docker build --platform linux/amd64 --provence=false --sbom=false -f Dockerfile.lambda -t $ECR_REPO_NAME:$COMMIT_HASH .
+          docker build --platform linux/amd64 --provenance=false --sbom=false -f Dockerfile.lambda -t $ECR_REPO_NAME:$COMMIT_HASH .
           docker tag $ECR_REPO_NAME:$COMMIT_HASH ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/$ECR_REPO_NAME:$COMMIT_HASH
           docker push ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/$ECR_REPO_NAME:$COMMIT_HASH
 
