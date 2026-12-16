@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, shareReplay } from 'rxjs/operators';
 
 /**
  * Interface for the article items
@@ -49,7 +49,8 @@ export class AppComponent implements OnInit {
       catchError(err => {
         console.log(err);
         return of(this.MOCK_ITEMS);
-      })
+      }),
+      shareReplay(1)
     );
     this.hasItems$ = this.latestJson$.pipe(map(items => items?.length > 0));
   }
